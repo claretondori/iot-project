@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Setup</title>
+<style>
+  body { font-family: -apple-system, Arial, sans-serif; background:#f2f4f7; margin:0; padding:20px; color:#222; }
+  h2 { margin-top:0; }
+  .row-cards { display:flex; gap:16px; flex-wrap:wrap; }
+  .card {
+    background:#fff; border-radius:12px; padding:16px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.08); box-sizing:border-box;
+  }
+  .row-cards .card { flex:1 1 0; min-width:220px; }
+  .card.full { width:100%; margin-top:16px; box-sizing:border-box; }
+  button { border:none; border-radius:8px; padding:10px 16px; font-size:15px; cursor:pointer; }
+  .btn-primary { background:#3b82f6; color:#fff; width:100%; margin-top:6px; }
+  .btn-scan { background:#10b981; color:#fff; width:100%; }
+  .btn-toggle { background:#e5e7eb; color:#111; flex-shrink:0; }
+  .btn-toggle.on { background:#22c55e; color:#fff; }
+  input[type=text], input[type=password] {
+    width:100%; padding:10px; margin:6px 0; box-sizing:border-box;
+    border:1px solid #ccc; border-radius:8px; font-size:15px;
+  }
+  ul#networks { list-style:none; padding:0; margin:10px 0 0; max-height:200px; overflow-y:auto; }
+  ul#networks li {
+    padding:8px; border-bottom:1px solid #eee; cursor:pointer; display:flex; justify-content:space-between; font-size:13px;
+  }
+  ul#networks li:hover { background:#f0f7ff; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:4px 0; font-size:14px; gap:12px; }
+  .row span:first-child { color:#666; }
+  .status { font-size:13px; color:#666; margin-top:6px; }
+  label { font-size:14px; color:#444; }
+</style>
+</head>
+<body>
+  <h2>ESP32 WiFi Setup</h2>
+
+  <div class="row-cards">
+    <div class="card">
+      <div class="row"><label>Power</label>
+        <button id="toggleBtn" class="btn-toggle" onclick="toggleLed()">On/Off</button>
+      </div>
+      <input type="text" id="ssid" placeholder="Network name (SSID)">
+      <input type="password" id="pass" placeholder="Password">
+      <button class="btn-primary" onclick="sendCreds()">Send</button>
+      <div class="status" id="sendStatus"></div>
+    </div>
+
+    <div class="card">
+      <button class="btn-scan" onclick="scanNetworks()">Scan me</button>
+      <ul id="networks"></ul>
+    </div>
+  </div>
+
+  <div class="card full">
+    <h3 style="margin-top:0;">ESP Information</h3>
+    <div id="espInfo">Loading…</div>
+  </div>
+
+
+</body>
+</html>
+
